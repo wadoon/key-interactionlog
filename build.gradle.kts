@@ -5,12 +5,12 @@
 import java.net.URI
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.serialization") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
     `java-library`
     `maven-publish`
     signing
-    id("org.jetbrains.dokka") version "2.3.0"
+    id("org.jetbrains.dokka") version "2.3.1"
     id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
     id("com.gradleup.shadow") version "9.6.1"
     id("com.diffplug.spotless") version "8.12.0"
@@ -28,7 +28,7 @@ val keyVersion = System.getenv("KEY_VERSION") ?: "3.0.0"
 
 dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.21")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
     // implementation("com.github.ajalt:clikt:2.8.0")
     // implementation("org.jetbrains:annotations:26.1.0")
@@ -53,8 +53,13 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
+val keyCompatSourceSet = if (keyVersion.startsWith("3.0.")) "key-3.0" else "key-3.1"
+
 kotlin {
     jvmToolchain(21)
+    sourceSets.named("main") {
+        kotlin.srcDir("src/$keyCompatSourceSet/kotlin")
+    }
 }
 
 tasks.register<JavaExec>("run") {
