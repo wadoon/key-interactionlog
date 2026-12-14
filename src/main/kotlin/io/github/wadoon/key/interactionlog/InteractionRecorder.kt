@@ -8,7 +8,6 @@ import de.uka.ilkd.key.control.AutoModeListener
 import de.uka.ilkd.key.control.InteractionListener
 import de.uka.ilkd.key.macros.ProofMacro
 import de.uka.ilkd.key.macros.ProofMacroFinishedInfo
-import de.uka.ilkd.key.proof.Goal
 import de.uka.ilkd.key.proof.Node
 import de.uka.ilkd.key.proof.Proof
 import de.uka.ilkd.key.proof.ProofEvent
@@ -19,7 +18,6 @@ import de.uka.ilkd.key.rule.IBuiltInRuleApp
 import de.uka.ilkd.key.settings.Configuration
 import de.uka.ilkd.key.settings.Settings
 import io.github.wadoon.key.interactionlog.model.*
-import org.key_project.prover.engine.ProofSearchInformation
 import org.key_project.prover.rules.RuleApp
 import org.key_project.prover.sequent.PosInOccurrence
 import java.io.File
@@ -28,7 +26,7 @@ import java.io.File
  * @author Alexander Weigl <weigl@kit.edu>
  */
 class InteractionRecorder :
-    InteractionListener,
+    KeyInteractionListener,
     AutoModeListener {
     private val listeners = ArrayList<InteractionRecorderListener>()
     private val instances = arrayListOf<InteractionLog>()
@@ -199,10 +197,27 @@ class InteractionRecorder :
         listeners.forEach { l -> l.onInteraction(this, log, interaction) }
     }
 
-    override fun runAutoMode(initialGoals: List<Node>, proof: Proof, info: ProofSearchInformation<Proof, Goal>) {
+    override fun onAutoMode(
+        initialGoals: List<Node>,
+        proof: Proof,
+        infoMessage: String?,
+        timeInMillis: Long,
+        appliedRuleAppsCount: Int,
+        errorMessage: String?,
+        nrClosedGoals: Int,
+    ) {
         if (isDisableAll) return
         val state = get(proof)
-        val interaction = AutoModeInteraction(initialGoals, info)
+        val interaction =
+            AutoModeInteraction(
+                initialGoals,
+                proof,
+                infoMessage,
+                timeInMillis,
+                appliedRuleAppsCount,
+                errorMessage,
+                nrClosedGoals,
+            )
         state.add(interaction)
         emit(state, interaction)
     }

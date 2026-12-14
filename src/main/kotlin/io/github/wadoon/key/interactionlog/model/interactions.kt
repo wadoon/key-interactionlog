@@ -2,7 +2,7 @@
  * key-interactionlog is licensed under the GNU General Public License Version 2
  * SPDX-License-Identifier: GPL-2.0-only
  */
-@file:Suppress("unused")
+@file:Suppress("unused", "USELESS_CAST")
 
 package io.github.wadoon.key.interactionlog.model
 
@@ -27,7 +27,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import org.antlr.v4.runtime.CharStreams
 import org.key_project.logic.PosInTerm
-import org.key_project.prover.engine.ProofSearchInformation
 import org.key_project.prover.rules.RuleApp
 import org.key_project.prover.sequent.PosInOccurrence
 import org.key_project.prover.sequent.Sequent
@@ -127,7 +126,7 @@ class MacroInteraction() : NodeInteraction() {
         this.info = info.toString()
         macroName = macro.scriptCommandName
         pos = posInOcc
-        info.proof?.openGoals()?.let { openGoals ->
+        (info.proof as? Proof)?.openGoals()?.let { openGoals ->
             this.openGoalSerialNumbers = openGoals.toList().map { g -> g.node().serialNr() }
             this.openGoalNodeIds = openGoals.toList().map { g -> NodeIdentifier.create(g.node()) }
         }
@@ -408,15 +407,17 @@ class AutoModeInteraction(
     override val proofScriptRepresentation: String
         get() = "auto;%n"
 
-    constructor(initialNodes: List<Node>, info: ProofSearchInformation<Proof, Goal>) : this(
-        info.reason(),
-        info.time,
-        info.numberOfAppliedRuleApps,
-        info.exception?.message,
-        info.numberOfClosedGoals,
-    ) {
+    constructor(
+        initialNodes: List<Node>,
+        proof: Proof,
+        infoMessage: String?,
+        timeInMillis: Long,
+        appliedRuleAppsCount: Int,
+        errorMessage: String?,
+        nrClosedGoals: Int,
+    ) : this(infoMessage, timeInMillis, appliedRuleAppsCount, errorMessage, nrClosedGoals) {
         this.initialNodeIds = initialNodes.map { NodeIdentifier.create(it) }
-        val openGoals = info.proof.openGoals()
+        val openGoals = proof.openGoals()
         this.openGoalNodeIds = openGoals.toList().map { NodeIdentifier.create(it) }
     }
 

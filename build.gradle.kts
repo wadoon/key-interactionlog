@@ -53,8 +53,13 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
+val keyCompatSourceSet = if (keyVersion.startsWith("3.0.")) "key-3.0" else "key-3.1"
+
 kotlin {
     jvmToolchain(21)
+    sourceSets.named("main") {
+        kotlin.srcDir("src/$keyCompatSourceSet/kotlin")
+    }
 }
 
 tasks.register<JavaExec>("run") {
