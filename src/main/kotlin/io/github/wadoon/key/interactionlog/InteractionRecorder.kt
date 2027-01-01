@@ -199,7 +199,7 @@ class InteractionRecorder :
         listeners.forEach { l -> l.onInteraction(this, log, interaction) }
     }
 
-    override fun runAutoMode(initialGoals: List<Node>, proof: Proof, info: KeyProofSearchInformation) {
+    override fun runAutoMode(initialGoals: List<Node>, proof: Proof, info: ProofSearchInformation<Goal>) {
         if (isDisableAll) return
         val state = get(proof)
         val interaction = AutoModeInteraction(initialGoals, info)

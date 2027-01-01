@@ -24,19 +24,7 @@ repositories {
     maven { url = uri("https://central.sonatype.com/repository/maven-snapshots") }
 }
 
-val keyVersion = System.getenv("KEY_VERSION") ?: "3.0.0"
-
-// Select the KEY-version-specific compatibility sources (typealias shims).
-val keyCompatDir =
-    if (keyVersion.startsWith("3.1")) "src/compat/key31" else "src/compat/key30"
-
-kotlin {
-    sourceSets {
-        named("main") {
-            kotlin.srcDir(keyCompatDir)
-        }
-    }
-}
+val keyVersion = System.getenv("KEY_VERSION") ?: "3.1.0-SNAPSHOT"
 
 dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")

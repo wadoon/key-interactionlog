@@ -408,7 +408,7 @@ class AutoModeInteraction(
     override val proofScriptRepresentation: String
         get() = "auto;%n"
 
-    constructor(initialNodes: List<Node>, info: KeyProofSearchInformation) : this(
+    constructor(initialNodes: List<Node>, info: ProofSearchInformation<Goal>) : this(
         info.reason(),
         info.time,
         info.numberOfAppliedRuleApps,
