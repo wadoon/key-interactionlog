@@ -26,6 +26,18 @@ repositories {
 
 val keyVersion = System.getenv("KEY_VERSION") ?: "3.0.0"
 
+// Select the KEY-version-specific compatibility sources (typealias shims).
+val keyCompatDir =
+    if (keyVersion.startsWith("3.1")) "src/compat/key31" else "src/compat/key30"
+
+kotlin {
+    sourceSets {
+        named("main") {
+            kotlin.srcDir(keyCompatDir)
+        }
+    }
+}
+
 dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")

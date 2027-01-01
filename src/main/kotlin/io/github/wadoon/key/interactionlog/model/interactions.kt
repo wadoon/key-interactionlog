@@ -127,7 +127,7 @@ class MacroInteraction() : NodeInteraction() {
         this.info = info.toString()
         macroName = macro.scriptCommandName
         pos = posInOcc
-        info.proof?.openGoals()?.let { openGoals ->
+        info.goals?.let { openGoals ->
             this.openGoalSerialNumbers = openGoals.toList().map { g -> g.node().serialNr() }
             this.openGoalNodeIds = openGoals.toList().map { g -> NodeIdentifier.create(g.node()) }
         }
@@ -408,7 +408,7 @@ class AutoModeInteraction(
     override val proofScriptRepresentation: String
         get() = "auto;%n"
 
-    constructor(initialNodes: List<Node>, info: ProofSearchInformation<Proof, Goal>) : this(
+    constructor(initialNodes: List<Node>, info: KeyProofSearchInformation) : this(
         info.reason(),
         info.time,
         info.numberOfAppliedRuleApps,
